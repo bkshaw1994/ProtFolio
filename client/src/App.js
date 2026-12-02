@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import Clarity from '@microsoft/clarity';
 import { AnimatePresence } from 'framer-motion';
 
 // Components
@@ -41,6 +42,10 @@ function App() {
   const profileData = profile?.data || profile;
 
   useEffect(() => {
+    if (process.env.NODE_ENV !== 'test') {
+      Clarity.init(process.env.REACT_APP_CLARITY_ID || 'zmk3zvps4d');
+    }
+
     // Minimum landing animation duration (1.2s)
     const minTimer = setTimeout(() => {
       setMinTimerPassed(true);
